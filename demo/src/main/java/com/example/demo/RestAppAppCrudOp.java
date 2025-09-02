@@ -24,7 +24,7 @@ public class RestAppAppCrudOp {
 
 
         Address address = new Address();
-        address.setVillageName("Induru");
+        address.setVillageName("Induri");
         address.setDrNo(101);
         address.setPincode(500072);
         address.setState("Telangana");
@@ -60,7 +60,6 @@ public class RestAppAppCrudOp {
 
         return person;
     }
-
 
     @PostMapping("/create")
     public String createPerson(@RequestBody PersonDetails person) {
