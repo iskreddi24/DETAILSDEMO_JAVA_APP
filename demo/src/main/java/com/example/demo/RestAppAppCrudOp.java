@@ -1,14 +1,16 @@
 package com.example.demo;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/person")
 public class RestAppAppCrudOp {
-
+    
     @GetMapping("/get")
     public PersonDetails getPersonDetails() {
-
         PersonDetails person = new PersonDetails();
 
         Mydetails mydetails = new Mydetails();
@@ -22,14 +24,12 @@ public class RestAppAppCrudOp {
         family.setNoOfSiblings(2);
         person.setFamilyR(family);
 
-
         Address address = new Address();
         address.setVillageName("Induri");
         address.setDrNo(101);
         address.setPincode(500072);
         address.setState("Telangana");
         person.setAddress(address);
-
 
         GovtId govtId = new GovtId();
         govtId.setAdharNumber(123456789);
@@ -38,14 +38,12 @@ public class RestAppAppCrudOp {
         govtId.setVoterId(333444);
         person.setGovtId(govtId);
 
-
         BankDetails bankDetails = new BankDetails();
         bankDetails.setcName("SBI");
         bankDetails.setAccountNum(123456);
         bankDetails.setBankbalance(50000);
         bankDetails.setLoanDetails(20000);
         person.setBankDetails(bankDetails);
-
 
         PersonalInsur pInsur = new PersonalInsur();
         pInsur.setpInsuranceMoney(15000);
@@ -63,8 +61,8 @@ public class RestAppAppCrudOp {
 
     @PostMapping("/create")
     public String createPerson(@RequestBody PersonDetails person) {
-        System.out.println("Received from Postman: " + person);
-        return "Person saved successfully: " + person.toString();
+        System.out.println(person);
+        return person.toString();
     }
 
 }
